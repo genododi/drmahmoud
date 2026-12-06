@@ -35,6 +35,8 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-of
 .install{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px}
 .platform{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.platform.current{border-color:var(--brand);box-shadow:0 0 0 2px #0f766e22}
 .platform h3{margin:0 0 6px;font-size:1rem}.platform ol{margin:0;padding-inline-start:20px}
+.share{display:flex;gap:18px;align-items:center}.share img{flex:none;border-radius:12px;border:1px solid var(--line);background:#fff}
+@media(max-width:560px){.share{flex-direction:column;text-align:center}.share .actions{justify-content:center}}
 .notice{border-inline-start:4px solid var(--gold);background:#fffbea;padding:10px 14px;border-radius:8px;color:#5b4a00;font-size:.93rem}
 [hidden]{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 30px}
@@ -66,6 +68,15 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 30px
     <p class="hint">Username: 3–32 lowercase letters, digits, dot, dash or underscore.</p>
     <div class="actions"><button id="send" type="button">Send request on WhatsApp</button><button id="copy" class="secondary" type="button">Copy request</button></div>
     <p class="status" id="request-status" role="status"></p>
+  </section>
+
+  <section class="step share" id="share">
+    <img src="request-qr.svg" alt="QR code that opens this request form" width="168" height="168">
+    <div>
+      <h2>Scan to request · امسح للطلب</h2>
+      <p>Colleagues can scan this code to open the request form on their phone.</p>
+      <div class="actions"><a class="btn secondary" href="qr.html" target="_blank" rel="noopener">Printable poster · ملصق للطباعة</a><a class="btn secondary" href="request-qr.png" download="OphthaEMR-request-QR.png">Download QR</a><a class="btn secondary" href="request-poster-a5.pdf" download="OphthaEMR-request-poster-A5.pdf">Poster PDF (A5)</a></div>
+    </div>
   </section>
 
   <section class="step" id="approve">
@@ -118,7 +129,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 30px
     if(!p){$('approve-status').textContent='This code is not valid. Copy the whole link from your approval message.';$('approve-status').className='status bad';return;}
     $('approve-status').textContent='Approved ✓';$('approve-status').className='status ok';showInstall(p);
   };
-  window.addEventListener('hashchange',function(){if(/approve=/.test(location.hash))checkLink();});
+  function toRequest(){if(location.hash==='#request'){$('request').scrollIntoView({block:'start'});setTimeout(function(){$('username').focus();},300);}}
+  window.addEventListener('hashchange',function(){if(/approve=/.test(location.hash))checkLink();toRequest();});
+  toRequest();
   checkLink();
   async function checkLink(){
     var fromHash=/approve=([^&]+)/.exec(location.hash);
