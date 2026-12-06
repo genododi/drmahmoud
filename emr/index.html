@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="OphthaEMR: an ophthalmology clinic record you install on iPhone, Android or a computer. Request access from the admin.">
+<link rel="icon" type="image/png" sizes="32x32" href="app/favicon-v5.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon-v5.png">
+<title>OphthaEMR</title>
+<style>
+:root{--ink:#14262b;--muted:#4c666b;--line:#d5e3e2;--brand:#0f766e;--brand-dark:#0b4f4a;--gold:#f5c400;--bg:#f3f7f7;--card:#fff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Noto Naskh Arabic",sans-serif}
+header{background:linear-gradient(150deg,#0f766e 0%,#0b4f4a 100%);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 36px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:64px;height:64px;border-radius:15px;box-shadow:0 6px 18px #0003}
+h1{font-size:2rem;margin:0;letter-spacing:-.02em}.tag{margin:6px 0 0;opacity:.9}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.points li{background:#ffffff1a;border:1px solid #ffffff2e;border-radius:12px;padding:10px 12px;font-size:.95rem}
+main{padding:20px 20px calc(40px + env(safe-area-inset-bottom))}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 1px 3px #0f172a0d}
+.step h2{margin:0 0 4px;font-size:1.15rem;display:flex;gap:10px;align-items:center}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:.9rem;flex:none}
+.step p{color:var(--muted);margin:4px 0 12px}
+label{display:block;font-weight:650;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;border:1px solid #bcd3d1;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px #0f766e33}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.btn{font:inherit;font-weight:700;min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.secondary{background:#fff;color:var(--brand-dark);border-color:#bcd3d1}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{font-size:.88rem;color:var(--muted)}.status{min-height:1.5em;font-weight:600}.ok{color:#0b6b3a}.bad{color:#8a2a1f}
+.install{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px}
+.platform{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.platform.current{border-color:var(--brand);box-shadow:0 0 0 2px #0f766e22}
+.platform h3{margin:0 0 6px;font-size:1rem}.platform ol{margin:0;padding-inline-start:20px}
+.notice{border-inline-start:4px solid var(--gold);background:#fffbea;padding:10px 14px;border-radius:8px;color:#5b4a00;font-size:.93rem}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 30px}
+@media(max-width:560px){h1{font-size:1.6rem}.row{grid-template-columns:1fr}.brand img{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img src="app/apple-touch-icon-v5.png" alt=""><div><h1>OphthaEMR</h1><p class="tag">Ophthalmology clinic records · سجلات عيادة العيون</p></div></div>
+  <ul class="points">
+    <li>Patients, examinations, glasses, prescriptions, labs and surgery</li>
+    <li>A5 printouts in English and Arabic</li>
+    <li>Install on iPhone, Android or a computer</li>
+    <li>Works offline: records stay on your device</li>
+  </ul>
+</div></header>
+<main class="wrap">
+  <section class="step" id="request">
+    <h2><span class="num">1</span>Request access · طلب الوصول</h2>
+    <p>Choose a username and send your request. The admin approves each download personally.</p>
+    <div class="row">
+      <div><label for="username">Username · اسم المستخدم</label><input id="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. dr.ahmed" maxlength="32"></div>
+      <div><label for="fullname">Your name · الاسم</label><input id="fullname" autocomplete="name" maxlength="80"></div>
+    </div>
+    <div class="row">
+      <div><label for="clinic">Clinic or city (optional) · العيادة أو المدينة</label><input id="clinic" maxlength="80"></div>
+      <div><label for="device">Device · الجهاز</label><select id="device"><option>iPhone</option><option>Android</option><option>iPad</option><option>Computer</option></select></div>
+    </div>
+    <p class="hint">Username: 3–32 lowercase letters, digits, dot, dash or underscore.</p>
+    <div class="actions"><button id="send" type="button">Send request on WhatsApp</button><button id="copy" class="secondary" type="button">Copy request</button></div>
+    <p class="status" id="request-status" role="status"></p>
+  </section>
+
+  <section class="step" id="approve">
+    <h2><span class="num">2</span>Approved? Unlock the download · تم القبول؟</h2>
+    <p>Open the link from your approval message on this device, or paste it here.</p>
+    <label for="code">Approval link or code · رابط أو رمز الموافقة</label>
+    <textarea id="code" rows="3" autocomplete="off" spellcheck="false"></textarea>
+    <div class="actions"><button id="unlock" type="button">Unlock · فتح</button></div>
+    <p class="status" id="approve-status" role="status"></p>
+  </section>
+
+  <section class="step" id="install" hidden>
+    <h2><span class="num">3</span>Install the app · تثبيت التطبيق</h2>
+    <p id="install-user"></p>
+    <div class="actions"><a id="open-app" class="btn" href="app/">Open OphthaEMR</a></div>
+    <div class="install">
+      <div class="platform" data-platform="ios"><h3>iPhone / iPad</h3><ol><li>Open OphthaEMR above in <strong>Safari</strong>.</li><li>Tap <strong>Share</strong> ⎋ then <strong>Add to Home Screen</strong>.</li><li>Open it from the Horus eye icon.</li></ol></div>
+      <div class="platform" data-platform="android"><h3>Android</h3><ol><li>Open OphthaEMR above in <strong>Chrome</strong>.</li><li>Tap <strong>⋮</strong> then <strong>Install app</strong> (or Add to Home screen).</li><li>Open it from your apps.</li></ol></div>
+      <div class="platform" data-platform="desktop"><h3>Mac / Windows</h3><ol><li>Open OphthaEMR above in Chrome, Edge or Safari.</li><li>Chrome/Edge: the install icon in the address bar. Safari: File → Add to Dock.</li></ol></div>
+    </div>
+    <p class="notice" style="margin-top:14px">Your patient records are saved only on the device where you enter them, not on any server. Back up from Patients → Export All (JSON) regularly. Clearing the browser's website data deletes them.</p>
+  </section>
+</main>
+<footer>OphthaEMR · Downloads are approved individually by the admin.</footer>
+<script src="approval.js"></script>
+<script>
+(function(){
+  'use strict';
+  var ADMIN="201005602267", NAME=/^[a-z0-9][a-z0-9._-]{2,31}$/;
+  var $=function(id){return document.getElementById(id);};
+  function requestText(){
+    var u=$('username').value.trim().toLowerCase();
+    if(!NAME.test(u)){$('request-status').textContent='Choose a valid username (3–32 lowercase letters, digits, . - _).';$('request-status').className='status bad';$('username').focus();return null;}
+    if(!$('fullname').value.trim()){$('request-status').textContent='Please enter your name.';$('request-status').className='status bad';$('fullname').focus();return null;}
+    try{localStorage.setItem('ophtha-emr-requested',u);}catch(e){}
+    return 'OphthaEMR download request\nUsername: '+u+'\nName: '+$('fullname').value.trim()+'\nClinic/city: '+($('clinic').value.trim()||'-')+'\nDevice: '+$('device').value+'\n\nطلب تحميل تطبيق OphthaEMR';
+  }
+  $('send').onclick=function(){var t=requestText();if(!t)return;$('request-status').textContent='Opening WhatsApp… You will receive an approval link once approved.';$('request-status').className='status ok';location.href='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(t);};
+  $('copy').onclick=async function(){var t=requestText();if(!t)return;try{await navigator.clipboard.writeText(t);$('request-status').textContent='Copied. Send it to the admin.';$('request-status').className='status ok';}catch(e){$('request-status').textContent=t;}};
+  function platform(){var ua=navigator.userAgent;if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return 'ios';if(/Android/.test(ua))return 'android';return 'desktop';}
+  function showInstall(p){
+    OphthaApproval.save(p.code);
+    $('install').hidden=false;$('install-user').textContent='Approved for '+p.username+'. Install it on this device:';
+    $('open-app').href='app/?approval='+encodeURIComponent(p.code);
+    var cur=platform();document.querySelectorAll('.platform').forEach(function(el){el.classList.toggle('current',el.dataset.platform===cur);});
+    $('install').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('unlock').onclick=async function(){
+    var p=await OphthaApproval.verify($('code').value);
+    if(!p){$('approve-status').textContent='This code is not valid. Copy the whole link from your approval message.';$('approve-status').className='status bad';return;}
+    $('approve-status').textContent='Approved ✓';$('approve-status').className='status ok';showInstall(p);
+  };
+  window.addEventListener('hashchange',function(){if(/approve=/.test(location.hash))checkLink();});
+  checkLink();
+  async function checkLink(){
+    var fromHash=/approve=([^&]+)/.exec(location.hash);
+    if(fromHash)history.replaceState(null,'',location.pathname);
+    var p=await OphthaApproval.verify(fromHash?decodeURIComponent(fromHash[1]):OphthaApproval.saved());
+    if(p){$('approve-status').textContent='Approved ✓';$('approve-status').className='status ok';showInstall(p);}
+    else if(fromHash){$('approve-status').textContent='This approval link is not valid.';$('approve-status').className='status bad';}
+  }
+})();
+</script>
+</body>
+</html>
