@@ -65,7 +65,7 @@ export function createClinicalWorkspace({React,NavLink,useLocation,useNavigate,u
       patient&&location.pathname!=='/care-workspace'&&PortalAccountPanel&&h(PortalAccountPanel,{key:patient.id,patientId:patient.id}));
   }
   function renderClinicalNavigation(items,location,translate,language){
-    const ar=language==='ar',groups=[['Workspace','مساحة العمل',['/','/patients','/sec','/care-workspace']],['Clinical','العيادة',['/examinations','/glasses','/medications-treatments','/investigations','/labs','/surgeries','/topography-interpreter','/telexam','/reports']],['Practice','الإدارة',['/secretary','/insurance','/comrec-operations','/settings']]];
+    const ar=language==='ar',groups=[['Workspace','مساحة العمل',['/','/patients','/care-workspace']],['Clinical','العيادة',['/examinations','/glasses','/medications-treatments','/investigations','/labs','/surgeries','/topography-interpreter','/telexam','/reports']],['Practice','الإدارة',['/secretary','/insurance','/comrec-operations','/settings']]];
     return groups.flatMap(([en,arabic,paths])=>[h('div',{className:'clinical-nav-group',key:en},ar?arabic:en),...paths.map(path=>items.find(item=>item.path===path)).filter(Boolean).map(item=>h(NavLink,{key:item.path,to:patientModulePath(item.path,location),end:item.path==='/',className:({isActive})=>'nav-item'+(isActive?' active':'')},h(item.icon,{size:19}),h('span',{className:'nav-label'},translate(item.label))))]);
   }
   return {ClinicalHeader,renderClinicalNavigation};
