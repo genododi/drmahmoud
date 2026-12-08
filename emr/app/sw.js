@@ -1,4 +1,4 @@
-const CACHE_NAME = "ophtho-emr-community-a11f3feaf602";
+const CACHE_NAME = "ophtho-emr-community-0d17c646a3e8";
 const PRECACHE = [
   "/drmahmoud/emr/app/gate.js",
   "/drmahmoud/emr/app/approval.js",
