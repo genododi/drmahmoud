@@ -64,9 +64,15 @@ export function createClinicalWorkspace({React,NavLink,useLocation,useNavigate,u
           ...[[ar?'حدة الإبصار':'Unaided VA',exam?.unaided_va],[ar?'ضغط العين':'IOP (mmHg)',exam?.iop],[ar?'التصحيح الذاتي':'Subjective refraction',exam?.subjective]].map(([label,value])=>h('div',{className:'clinical-measurement',key:label},h('span',null,label),h('strong',null,eyeValue(value,side)||(ar?'غير مسجل':'Not recorded')))))))),
       patient&&location.pathname!=='/care-workspace'&&PortalAccountPanel&&h(PortalAccountPanel,{key:patient.id,patientId:patient.id}));
   }
+  const READING_ROOM_URL='https://genododi.github.io/ophthalmology/';
   function renderClinicalNavigation(items,location,translate,language){
     const ar=language==='ar',groups=[['Workspace','مساحة العمل',['/','/patients','/care-workspace']],['Clinical','العيادة',['/examinations','/glasses','/medications-treatments','/investigations','/labs','/surgeries','/topography-interpreter','/telexam','/reports']],['Practice','الإدارة',['/secretary','/insurance','/comrec-operations','/settings']]];
-    return groups.flatMap(([en,arabic,paths])=>[h('div',{className:'clinical-nav-group',key:en},ar?arabic:en),...paths.map(path=>items.find(item=>item.path===path)).filter(Boolean).map(item=>h(NavLink,{key:item.path,to:patientModulePath(item.path,location),end:item.path==='/',className:({isActive})=>'nav-item'+(isActive?' active':'')},h(item.icon,{size:19}),h('span',{className:'nav-label'},translate(item.label))))]);
+    // The Ophthalmology Reading Room (infographic library) opens in a new tab;
+    // it is a static public site, so nothing about the patient goes with it.
+    const bookIcon=h('svg',{width:19,height:19,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':'true'},h('path',{d:'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z'}),h('path',{d:'M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'}));
+    const learning=[h('div',{className:'clinical-nav-group',key:'Learning'},ar?'التعلم':'Learning'),
+      h('a',{key:'infographics',href:READING_ROOM_URL,target:'_blank',rel:'noopener noreferrer',className:'nav-item nav-item-external',title:ar?'تفتح في نافذة جديدة':'Opens in a new tab'},bookIcon,h('span',{className:'nav-label'},ar?'إنفوجرافيك طب العيون':'Ophthalmology infographics'))];
+    return [...groups.flatMap(([en,arabic,paths])=>[h('div',{className:'clinical-nav-group',key:en},ar?arabic:en),...paths.map(path=>items.find(item=>item.path===path)).filter(Boolean).map(item=>h(NavLink,{key:item.path,to:patientModulePath(item.path,location),end:item.path==='/',className:({isActive})=>'nav-item'+(isActive?' active':'')},h(item.icon,{size:19}),h('span',{className:'nav-label'},translate(item.label))))]),...learning];
   }
   return {ClinicalHeader,renderClinicalNavigation};
 }
